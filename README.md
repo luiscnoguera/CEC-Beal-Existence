@@ -47,3 +47,7 @@ La idea de CEC es reducir matemáticamente el espacio de candidatos, codificar l
 ## Review and attribution
 
 AI-assisted research draft associated with GitHub account `luiscnoguera`. Independent review is invited, particularly of the explicit semistable input H3 and the numerical volume bounds. The exact-query lower bound for generic OR prevents claiming a general exact quantum shortcut from output compression alone. No originality claim is made. No license is imposed on behalf of the account owner; the owner may select a license before public distribution.
+
+## V7.1 — Majority-protected output
+
+[Redundant readout and error analysis](quantum/v7/READOUT.md) · [Decoder and QASM replication](quantum/v7/readout.py) · [Tests](quantum/v7/tests_readout.txt). Default: 100 independent shots per block without increasing the 45-logical-qubit width; optional 100 simultaneous output bits use up to 144 logical qubits. A strict majority determines 0 or 1; ties are inconclusive. The independent-flip model and global union bound are explicit assumptions, not hardware validation. The ideal decision theorem is unchanged. The updated manuscript source is [paper/CEC_V7.tex](paper/CEC_V7.tex).
