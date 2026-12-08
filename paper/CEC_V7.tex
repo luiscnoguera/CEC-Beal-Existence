@@ -7,7 +7,7 @@
 \newtheorem{theorem}{Theorem}
 \title{\textbf{Quantum Existential Compaction}\\[3pt]\large Conditional global decision for Beal with 45 logical qubits per block}
 \author{CEC research project -- Luis C. Noguera\\\small AI-assisted research draft; independent review invited}
-\date{8 December 2026 -- V7}
+\date{8 December 2026 -- V7.1}
 \begin{document}\maketitle
 \begin{abstract}
 We prove a conditional correctness and termination result for a uniform family of ideal quantum circuits that decides whether a primitive counterexample to Beal exists. Assuming the global height bound of Zhou I, Theorem 4.4, each circuit uses at most 45 simultaneous logical qubits and measures one bit. The controller enumerates a finite, astronomically large family of four-candidate blocks. A clean reversible Chinese remainder predicate and one Grover iteration give a deterministic ideal decision per block. No solution index is measured and no final answer is precomputed in synthesis. Two full-width oracles and two smaller OpenQASM controls have been tested exactly. This is not a computed global answer to Beal, a practical quantum speedup, or a hardware result. We also document a distinct algebraic descent route with a finite arithmetic equivalence and outstanding implementation obligations.
@@ -38,6 +38,30 @@ The work width is $\max(15-2,12-1,2-2)=13$. The bound is sufficient, not a prove
 \begin{center}\begin{tabular}{lrrr}\toprule Control & Qubits & Gates$^*$ & $P(1)$\\\midrule $(2,2,2)$, small &14&1,931&1\\ $(3,3,3)$, small &16&2,792&0\\ $(2,2,2)$, full prefix &45&2,903,843&1\\ $(3,5,7)$, full prefix &45&3,077,659&0\\\bottomrule\end{tabular}\end{center}
 \noindent\small $^*$Small rows count the expanded circuit gates; full-prefix rows count the gates of one oracle, which is called three times. Positive controls use Pythagorean exponents, outside Beal. Negative rows refer to individual blocks only.\normalsize
 \par The number of blocks is at most $(L-2)^3 2^L$, an astronomical upper bound. The architecture trades space for time. No hardware transpilation, physical-qubit budget, fault-tolerance estimate or quantum advantage is established. Exactness assumes the ideal gate model, not repeated noisy shots. A single measured bit does not remove the generic exact OR query lower bound~\cite{beals}.
+\section{Redundant readout and majority decoding (V7.1)}
+The exact ideal block bit $b$ is unchanged. We propose 100 fresh circuit shots, reinitializing the same at-most-45 logical qubits each time and measuring only the output flag. Alternatively, just before measurement apply 99 CNOTs from the flag to 99 clean zero qubits and measure all 100 outputs; this uses at most 144 logical qubits. The ideal flag is a computational-basis bit. This spatial option shares the computed source bit and cannot correct common upstream errors. No witness is measured.
+
+Let $n_0,n_1$ be the output counts of one block. Return the strict majority bit, or abstain if $n_0=n_1$. An optional agreement threshold can also cause abstention. In particular, 97 ones and 3 zeros decode to one, and the reversed counts decode to zero. Observed agreement of 97\% is not a calibrated confidence level. An incomplete run or unresolved block is never a global zero.
+
+\paragraph{Majority guarantee.} If fewer than $n/2$ of $n$ copies of the ideal bit are inverted, more than half equal $b$, so majority returns $b$. For 100 outputs this corrects up to 49 inversions; 50 may tie. Under independent Bernoulli flips with probability $p<1/2$, the number of errors $X$ is binomial. The exact probability of a wrong majority is
+\[
+\Pr(X>n/2)=\sum_{k=\lfloor n/2\rfloor+1}^{n}{n\choose k}p^k(1-p)^{n-k}.
+\]
+The probability of a wrong majority or tie uses lower summation limit $\lceil n/2\rceil$. For $n=100$ and assumed $p=0.03$, these are $4.93\times10^{-50}$ and $1.63\times10^{-48}$, respectively. These are model predictions, not measured hardware results.
+
+\paragraph{Global error budget.} For $0<p<1/2$, apply Markov's inequality to $\exp(uX)$ with $\exp(u)=(1-p)/p$ to obtain
+\[
+\Pr(X\ge n/2)\le [2\sqrt{p(1-p)}]^n.
+\]
+At $p=0$ the error is zero. Taking $B=(L-2)^3 2^L$ as the bound on the number of blocks, a conservative union bound for wrong majority or tie with strict-majority decoding is
+\[
+\delta_{\mathrm{global}}\le
+\min\{1,B[4p(1-p)]^{\lfloor n/2\rfloor}\}.
+\]
+The per-block model must hold even conditional on the past controller history. No independence between blocks is required. For $L=18000$, $p\le0.03$, and $n=12001$, this sufficient bound is below $10^{-9}$, verified by exact rational arithmetic. It is not a minimal or feasible shot budget; 100 shots alone do not guarantee global confidence. The optional stricter agreement threshold may cause additional abstentions.
+
+\paragraph{Noise limitation and tests.} A readout-only error rate is not a bound on errors of the millions of circuit gates. Independent shots, a calibrated error probability relative to the ideal logical bit, and control of systematic and correlated errors are required for the probability claim. Majority is not full quantum error correction. Spatial copies do not repair a corrupted source flag. No IBM hardware calibration or execution is claimed. The mathematical theorem remains exact only in the ideal model. The decoder, QASM replication utility, generic statistical controller, and 512 exhaustive eight-bit flip-pattern tests are in \path{quantum/v7/readout.py} and \path{quantum/v7/test_readout.py}.
+
 \section{Alternative descent route (V6)}
 The inherited conditional list of 437 signatures has transitive projective permutation representations on $\mathbb P^1(\mathbb F_q)$, with degrees at most 55,530, genus at least four and at most 16 bits to label a sheet. By Riemann existence and Belyi, the permutation data specify covers over number fields, though explicit models have not been computed. For a primitive parameter $\lambda=x^r/z^t$, valuations at branch values $0,1,\infty$ are divisible by $r,s,t$; all ramification indices divide these exponents. Beckmann specialization and Darmon--Granville descent~\cite{dg} imply that outside a finite exceptional set $S$, the fiber is unramified. Each fiber point has a residue field $L'/K$ of degree at most the covering degree $d$. Hermite--Minkowski gives a finite family $\mathcal T(K,S,d)$ of such unramified-outside-$S$ field extensions. Thus the primitive existence decision equals the OR over those fields of the existence of a point whose rational image has the required reduced numerator, complementary numerator and denominator as exact powers. The reverse direction follows by taking the exact positive integer roots. Effective Mordell would give a terminating rational-point computation for these genus-$\ge2$ curves; the newly announced theorem is treated as a hypothesis, not an independently verified proof~\cite{ann}. Sheet labels are not field labels. Explicit covers, exceptional sets, full field lists and a reversible lifting predicate remain unimplemented. The V7 theorem avoids this gap using the separate height-bound route.
 \section*{Reproduction and status}
