@@ -1,0 +1,37 @@
+{
+  "signature_count": 437,
+  "max_q": 482593,
+  "max_ambient_bits": 56,
+  "min_ambient_bits": 18,
+  "ratio_regression_cases": 64,
+  "small_example": {
+    "signature": [
+      3,
+      5,
+      7
+    ],
+    "q": 29,
+    "A": [
+      0,
+      28,
+      1,
+      1
+    ],
+    "B": [
+      0,
+      28,
+      1,
+      5
+    ],
+    "C": [
+      4,
+      5,
+      28,
+      28
+    ],
+    "group_order": 12180,
+    "regular_cover_genus": 1973,
+    "group_label_bits": 14
+  },
+  "warning": "finite monodromy labels are NOT rational-point or twist labels; no existence-equivalent low-rank oracle has been constructed"
+}
