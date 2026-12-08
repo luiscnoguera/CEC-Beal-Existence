@@ -1,0 +1,55 @@
+name: Reproduce CEC V6 and V7
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/reproduce-v7.yml'
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reproduce projective and septic descent
+        run: |
+          python -m pip install -r quantum/v6/requirements.txt
+          python quantum/v6/reproduce.py
+      - name: Verify exact ideal controls
+        working-directory: quantum/v7
+        run: |
+          set -o pipefail
+          python global_decision.py > plan.json
+          python test_v7.py | tee tests.txt
+      - name: Compile manuscript
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra lmodern
+          cd paper
+          pdflatex -interaction=nonstopmode -halt-on-error CEC_V7.tex
+          pdflatex -interaction=nonstopmode -halt-on-error CEC_V7.tex
+      - name: Archive outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: CEC-V6-V7-reproduction
+          path: |
+            paper/CEC_V7.pdf
+            quantum/v6/*.csv
+            quantum/v6/*.json
+            quantum/v7/*.qasm
+            quantum/v7/plan.json
+            quantum/v7/tests.txt
+      - name: Publish regenerated outputs
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper/CEC_V7.pdf quantum/v6/*.csv quantum/v6/*.json quantum/v7/*.qasm quantum/v7/plan.json quantum/v7/tests.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish regenerated CEC V6 and V7 certificates and manuscript"
+            git push origin HEAD:main
+          fi
