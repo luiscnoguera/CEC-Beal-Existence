@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{CEC / BEAL EXISTENCE}\rhead{Research note -- v0.1}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{\textbf{Existence Without Witness Recovery}\\[4pt]\large Conditional exponent reduction for Beal's equation and a quantum decision architecture}
+\author{Research project: Quantum Existential Compaction (CEC)\\\small GitHub account: \texttt{luiscnoguera}\\\small AI-assisted research draft; independent review invited}
+\date{8 December 2026 -- version 0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate a decision-first strategy for primitive solutions of generalized Fermat equations. The classical component combines two cubic Frey orientations with a semistable Frey curve, explicit local inequalities from Zhou's IUT-based work, rational valuation certificates, and an exact modular sieve. Under the stated numerical inputs, including an explicit extension of the semistable estimate to the signature $(3,5,p)$, the accompanying Python calculation excludes all 459 prime exponents $263\le p\le3677$, leaving $p\le257$ for the branch $p\ge7$. The arithmetic output has been reproduced; the extension and upstream bounds require mathematical review. We then formulate Quantum Existential Compaction (Spanish: \emph{Compactaci\'on Existencial Cu\'antica}, CEC) as a binary existence decision rather than recovery of an integer witness. We distinguish exact modular predicates, exact decision under a promise, and bounded-error quantum search. A one-bit output does not imply a one-qubit computation or an efficient exact OR. We provide a small exact-interference demonstration and a resource framework, not a completed quantum solver or proof of Beal's conjecture.
+\end{abstract}
+\noindent\textbf{Keywords:} generalized Fermat equations; Beal conjecture; Frey curves; IUT; CRT; quantum decision; amplitude amplification; exact arithmetic.
+\section{The decision problem}
+Beal's conjecture asserts that positive integers satisfying $A^r+B^s=C^t$, with $r,s,t\ge3$, cannot have pairwise coprime bases. We study one family, with $r,s,t$ a permutation of $3,5,p$, where $p\ge7$ is prime. Moving terms across the equality gives
+\begin{equation}\label{eq:main}
+ \epsilon_1 x^5+\epsilon_2 y^p=z^3,\quad \epsilon_i\in\{-1,1\},\quad x,y,z\ge2,\quad \gcd(x,y,z)=1.
+\end{equation}
+Any common prime divisor of two bases divides the third. Hence the displayed gcd condition is equivalent to pairwise coprimality for a solution. The restriction to bases at least two follows from Mih\u{a}ilescu's theorem for this signature. This family is not the whole conjecture; reducing its largest exponent does not settle its smaller exponents or the other signatures.
+
+CEC asks for the single classical output
+\begin{equation}
+ E=\begin{cases}1 & \text{if at least one admissible primitive solution exists},\\0 & \text{otherwise}.\end{cases}
+\end{equation}
+A witness need not be returned. The mathematical goal is nevertheless an exact, globally valid decision, not simply a low probability of observing a candidate.
+\section{Classical reduction and explicit assumptions}
+The reference is Zhou~\cite{zhou}, arXiv:2510.05448v1. We work conditionally on its stated bounds and the following explicitly identified semistable inequality. We do not independently establish IUT, nor use any additional result attributed to Alp\"oge in the calculation. The latter is part of the broader research motivation, not a dependency of this certificate.
+
+\paragraph{Input H1 (height and exponent bounds).} Proposition 4.4(i) of~\cite{zhou} supplies, for (\ref{eq:main}),
+\begin{equation}
+ p\le3677,\qquad 15\log x+p\log y<31000.
+\end{equation}
+\paragraph{Input H2 (cubic local estimates).} Apply Corollary 1.9 and Lemma 4.1 to both orientations of the equation. The $j$-denominators are
+\begin{equation}
+ N_0=\frac{x^{15}y^p}{\gcd(27,x^{15}y^p)},\qquad N_1=\frac{x^5y^{3p}}{\gcd(27,x^5y^{3p})}.
+\end{equation}
+For $\ell\in L=\{17,19,23,29,31\}$ and $k=1,2$, set
+\[\alpha_{k,\ell}=6\frac{\ell^2+5\ell}{\ell^2+\ell-12}\left(1-\frac{1}{d_k\ell}\right),\qquad (d_1,d_2)=(12,4).\]
+After multiplying (4.1) and (4.2) by six and dropping a nonpositive radical term, the inequalities bound the weighted retained log-denominator by $\alpha_{k,\ell}\log\rad(N)+6\operatorname{Vol}$. The numerical upper bounds used in the computation are:
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+$\ell$&17&19&23&29&31\\\midrule
+$A_\ell$&978&1041&1178&1389&1475\\
+$B_\ell$&403&425&472&544&578\\\bottomrule
+\end{tabular}\end{center}
+Here $A_\ell$ bounds the first volume term plus $\alpha_{1,\ell}\log(6\ell)$, and $B_\ell$ bounds the second volume term plus $\alpha_{2,\ell}\log6$. We use the numerical data of Lemmas 4.5--4.6, not their conclusions for signatures with larger exponents. The volume bounds are assumed as inputs.
+
+\paragraph{Input H3 (semistable extension; review required).} In the branch $y=2^k$, put $e=kp$. Then $x,z$ are odd and $e\ge263$ on the audited range. Choose a signed coprime triple $a+b+c=0$ with $b=\pm 2^e$ and $a\equiv-1\pmod4$. Corollary 1.7 gives a semistable elliptic curve with denominator
+\[N_2=2^{2e-8}x^{10}z^6.\]
+We require (2.1), with its ramification and volume data, to apply to this curve. In the following equivalent weakened form, for $\ell\in L'=L\cup\{37\}$, let
+\[\beta_\ell=3\frac{\ell^2+5\ell}{\ell^2+\ell-12}\left(1-\frac1{3\ell}\right).\]
+Write $v_q$ for the valuation at a prime $q$. The specific assumed inequality is
+\begin{align}\label{eq:semi}
+ &(e-4)\mathbf1_{\ell\nmid e-4}\log2
+ +\sum_{\substack{q\mid x,\,q\ne\ell\\\ell\nmid v_q(x)}}5v_q(x)\log q
+ +\sum_{\substack{q\mid z,\,q\ne\ell\\\ell\nmid v_q(z)}}3v_q(z)\log q \notag\\
+ &\qquad\le C_\ell+\beta_\ell\sum_{\substack{q\mid xz\\q\ne\ell}}\log q,
+\end{align}
+with $C_\ell=(156,164,182,210,219,248)$ in the order $L'$. These constants use the data of Lemma 2.6, absorbing the contributions of $2$ and $\ell$.
+
+\textbf{Scope warning.} Lemma 2.1 and Section 2 of Zhou are formally stated for exponents at least four. Corollary 1.7 itself applies to the signed triple above. The intended extension of (2.1) uses the initial-data construction and ramification estimates in the proof of Lemma 2.1(ii), rather than directly applying its signature-restricted conclusion. We have not independently certified all those hypotheses or recomputed the volume constants. Accordingly (\ref{eq:semi}) is an explicit additional input to the computational implication; its derivation from the accepted upstream theory is a review obligation, not a result of the code. The documentation \texttt{MATHEMATICS.md} gives the dependency map.
+\section{Valuation certificates and terminal search}
+For a prime $q$ dividing $x$ or $y$, let $v$ be its valuation in that base. The contribution to the exponent of $q$ in the first denominator is $15v$ or $pv$, and in the second it is $5v$ or $3pv$, respectively. Subtract three when $q=3$. A contribution $m\log q$ is retained only when $q\ne\ell$, $\ell\nmid m$, and (for $k=2$) $q\ne2$. Radical terms are charged exactly as described in the audit notes. Nonnegative rational weights combine these local inequalities into
+\[\sum_{q\mid xy}f(q,v_q)\log q\le R.\]
+All valuations are bounded by H1. Generic primes outside $\{2,3\}\cup L$ share one coefficient formula, and $\log5$ is a valid lower logarithmic bound for them. For exceptional primes, each possible negative contribution is bounded separately. Every decisive check uses rational or integer arithmetic. In particular for $q>1$ the series
+\[\log q=2\sum_{j\ge0}\frac{t^{2j+1}}{2j+1},\qquad t=\frac{q-1}{q+1},\]
+provides rational lower and upper bounds by truncation and a geometric bound on the tail.
+
+For each audited prime $p$, the algorithm tests two disjoint branches: $y$ odd, and $y$ even with an odd prime divisor. A positive contradiction margin excludes the corresponding branch. The remaining branch has $y=2^k$. H1 bounds $e=kp$ by 44724 using a certified lower bound on $\log2$. All admissible multiples are tested; the first two cubic weight vectors reduce the union to 76 exponents.
+
+Combining (\ref{eq:semi}) with nonnegative weights yields
+\begin{equation}\label{eq:linear} a\log x-b\log z+P(e)\log2\le R_e,
+\end{equation}
+where $a\ge5b/3$, $b\ge0$, and $P(e)$ sums the retained two-adic contributions. Finite valuation checks bound the possible deficits of the weighted coefficients relative to $a v_q(x)$ and $-b v_q(z)$. Since $x,z$ are coprime, a loss at a given exceptional prime is charged at most once. The exact relation
+\[3\log z\le\max(5\log x,e\log2)+\log2\]
+allows the program to rule out $x^5\ge2^e$ when
+\[\left(ae/5+P(e)-b(e+1)/3\right)\log2>R_e.\]
+In the other branch, (\ref{eq:linear}) gives an explicit upper bound on $\log x$. If it is negative, the branch is impossible. Otherwise the code obtains $x^5\le2^B$ for an integer $B<e$ and reduces all signs to $|z^3-2^e|=x^5$. Every possible $z$ then belongs to
+\begin{equation}\label{eq:interval}
+ \left[\left\lfloor\sqrt[3]{2^e-2^B-1}\right\rfloor+1,\quad
+ \left\lfloor\sqrt[3]{2^e+2^B}\right\rfloor\right].
+\end{equation}
+The program takes exact integer roots and applies necessary congruence tests before a final exact fifth-root test. The Chinese remainder theorem (CRT) wheel enumerates complete progressions in the finite interval; it does not assume that modular feasibility alone implies an integer solution.
+\section{Reproduced computational claim}
+\begin{proposition}[Conditional computational implication]
+Assume H1--H3 with the numerical bounds and definitions specified above. The accompanying finite calculation excludes all primitive solutions of (\ref{eq:main}) with prime $263\le p\le3677$. Hence for this branch a possible prime exponent is at most 257.
+\end{proposition}
+\noindent The arithmetic evidence is summarized below. It is not a formal proof-assistant certificate or independent referee validation of H1--H3.
+\begin{center}\begin{tabular}{lr}\toprule
+Audit statistic&Value\\\midrule
+Prime exponents in the audited interval&459\\
+Positive margins in odd / even-nonpure branches&918\\
+Retained pure exponents $e$&76\\
+Unresolved audited signatures (program output)&0\\
+Largest prime below audited range&257\\\bottomrule
+\end{tabular}\end{center}
+For illustration, the row $e=263$ has $B=200$, 17,754,780 integers in the cube interval (before parity filtering), one modular survivor and zero exact hits. The supplementary script cross-checks the prime enumeration and this progression sieve. The historical arithmetic output is compared with a fresh execution by \texttt{python reproduce.py}. The full source, two CSV tables and output logs are supplied under \texttt{certificate/}. A smaller exponent bound is a substantial reduction of this branch but does not imply smaller height bounds on every remaining base.
+\section{CEC: a binary quantum decision architecture}
+The next stage is deliberately separate from the classical certificate. No quantum device was used to establish the reported exclusions. The intended design is:
+\[\text{mathematical reduction}\longrightarrow\text{finite encoding}\longrightarrow
+ \text{reversible predicate}\longrightarrow\text{existence decision}.\]
+Let $D$ be a finite set of candidate records with a provably complete encoding by $n=\lceil\log_2|D|\rceil$ index bits. For unused binary indices define $f(j)=0$. For all other indices, $f(j)=1$ precisely when the decoded record satisfies the original equation, signs, positivity, and primitive condition. Then $E=\bigvee_j f(j)$. A complete domain is essential; a heuristic sieve that removes valid candidates cannot serve as a proof.
+
+\subsection{Exact modular predicate, without witness readout}
+\begin{lemma}[Bounded CRT equality]
+If $F(j)$ is an integer residual with $|F(j)|\le H$ for every candidate and $m_1,\ldots,m_s$ are pairwise coprime with product $M>H$, then $F(j)=0$ if and only if $F(j)\equiv0\pmod{m_i}$ for all $i$.
+\end{lemma}
+\begin{proof} The congruences imply $M\mid F(j)$. The only multiple of $M$ in $[-H,H]$ is zero. The converse is immediate.\end{proof}
+This enables a reversible modular implementation of the equality test without storing the full residual, in principle. It still needs exact positivity and gcd predicates, sufficient precision and scratch space, and an explicit reversible construction. A product of small moduli is not a substitute for the global bound. For a proposed circuit we require a clean oracle
+\[U_f|j\rangle|b\rangle|0^a\rangle=|j\rangle|b\oplus f(j)\rangle|0^a\rangle,\]
+with work registers uncomputed. Preparing the target in $| -\rangle=(|0\rangle-|1\rangle)/\sqrt2$ converts the oracle into phase kickback $|j\rangle\mapsto(-1)^{f(j)}|j\rangle$. Interference now acts on the marked subspace, not on a classically precomputed answer bit.
+\subsection{What interference can and cannot certify}
+Pad the domain to $N=2^n$ and prepare a uniform superposition. If $m=\sum_j f(j)$ and $\sin^2\theta=m/N$, then $r$ Grover iterations produce marked-subspace probability $\sin^2((2r+1)\theta)$~\cite{grover,bht}. Applying the predicate to an output flag and measuring only that flag can implement a decision without measuring the index register. A positive flag in the ideal circuit certifies existence; a zero flag is not generally a proof of nonexistence. Unknown $m$ requires an appropriate search strategy with controlled failure probability.
+
+There is an exact demonstration under the promise $m\in\{0,N/4\}$. For $m=N/4$, $\theta=\pi/6$ and a single Grover iteration gives probability one in the marked subspace. For $m=0$, it remains unmarked. An oracle flag measured afterward distinguishes these two cases with certainty in the ideal circuit. The supplied \texttt{quantum/decision\_demo.py} verifies this by exact rational amplitudes for four records. This is a proof of concept of the requested 1/0 interface, \emph{not} a promise established for Beal or an executed hardware experiment.
+
+Without a structural promise, an arbitrary Boolean OR has exact query complexity at least $N/2$ by the polynomial method~\cite{beals}: the multilinear polynomial representing OR exactly has degree $N$, while a $T$-query quantum acceptance probability has degree at most $2T$. Bounded-error search uses order $\sqrt{N}$ oracle queries; neither a one-bit output nor amplitude amplification removes the generic exact-query obstruction. A successful exact CEC solver must exploit additional arithmetic structure, rather than only relabeling exhaustive search.
+\section{Resource targets and open tasks}
+The prime range $7\le p\le257$ contains 52 primes, encodable by six bits. This is only a signature index, not an encoding of all possible bases. A proposed implementation must account for
+\[Q_{\mathrm{logical}}=n_{\mathrm{index}}+n_{\mathrm{flags}}+n_{\mathrm{arithmetic}}+n_{\mathrm{scratch}}.\]
+Reusing modular workspaces may reduce peak width at the cost of depth. The 90- and 400-qubit targets refer to prospective budgets; no complete logical circuit, gate count, error-correction overhead, or physical hardware fit is certified here. The remaining mathematical tasks are: validate H3 and the upstream numerical inputs, eliminate or compact the 52 remaining prime choices of this family, cover all other Beal signatures, obtain complete finite domains, and construct or prove a structured exact existence oracle with a resource bound. The result of the present work is a classical, conditional exponent reduction and a precise research specification for CEC.
+\section*{Availability and attribution}
+The archive includes this manuscript, the original and supplementary Python calculations, exact results and a runnable illustrative quantum decision simulation. The draft was developed in an AI-assisted conversation; independent mathematical and implementation review is invited. No novelty, peer review or unconditional proof of Beal is claimed.
+\begin{thebibliography}{9}
+\bibitem{zhou} Z.-P. Zhou, \emph{The inter-universal Teichm\"uller theory and new Diophantine results over rational numbers. II}, arXiv:2510.05448v1, 6 Oct. 2025. \url{https://arxiv.org/abs/2510.05448v1}.
+\bibitem{grover} L. K. Grover, A fast quantum mechanical algorithm for database search, Proc. STOC, pp. 212--219, 1996. \url{https://arxiv.org/abs/quant-ph/9605043}.
+\bibitem{bht} G. Brassard, P. H\o yer, M. Mosca and A. Tapp, Quantum amplitude amplification and estimation, Contemp. Math. 305, 53--74, 2002. \url{https://arxiv.org/abs/quant-ph/0005055}.
+\bibitem{beals} R. Beals, H. Buhrman, R. Cleve, M. Mosca and R. de Wolf, Quantum lower bounds by polynomials, J. ACM 48(4), 778--797, 2001. \url{https://arxiv.org/abs/quant-ph/9802049}.
+\end{thebibliography}
+\end{document}
