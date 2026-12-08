@@ -1,0 +1,161 @@
+{
+  "signatures": 437,
+  "explicit_action_checks": 437,
+  "max_q": 55529,
+  "min_genus": 4,
+  "max_genus": 15941,
+  "max_degree": 55530,
+  "max_sheet_bits": 16,
+  "total_sheet_count": 2031274,
+  "improved_q": 429,
+  "degree_le_100": 17,
+  "degree_le_1000": 145,
+  "examples": [
+    {
+      "signature": "3-4-11",
+      "q": 23,
+      "degree": 24,
+      "genus": 4,
+      "sheet_bits": 5,
+      "v5_regular_degree": "1152598920",
+      "v5_split_q": "1321",
+      "cycles": "8;6;4",
+      "split": "0;0;1",
+      "A": [
+        1,
+        1,
+        22,
+        0
+      ],
+      "B": [
+        0,
+        18,
+        14,
+        5
+      ],
+      "C": [
+        5,
+        0,
+        0,
+        14
+      ]
+    },
+    {
+      "signature": "3-5-7",
+      "q": 29,
+      "degree": 30,
+      "genus": 5,
+      "sheet_bits": 5,
+      "v5_regular_degree": "4696860",
+      "v5_split_q": "211",
+      "cycles": "10;6;6",
+      "split": "0;0;1",
+      "A": [
+        16,
+        1,
+        20,
+        14
+      ],
+      "B": [
+        18,
+        25,
+        24,
+        6
+      ],
+      "C": [
+        4,
+        0,
+        0,
+        22
+      ]
+    },
+    {
+      "signature": "3-5-11",
+      "q": 89,
+      "degree": 90,
+      "genus": 17,
+      "sheet_bits": 7,
+      "v5_regular_degree": "18132180",
+      "v5_split_q": "331",
+      "cycles": "30;18;10",
+      "split": "0;0;1",
+      "A": [
+        75,
+        1,
+        56,
+        15
+      ],
+      "B": [
+        76,
+        8,
+        7,
+        23
+      ],
+      "C": [
+        81,
+        0,
+        0,
+        11
+      ]
+    },
+    {
+      "signature": "3-5-257",
+      "q": 4111,
+      "degree": 4112,
+      "genus": 951,
+      "sheet_bits": 13,
+      "v5_regular_degree": "6188041666980",
+      "v5_split_q": "23131",
+      "cycles": "1372;824;16",
+      "split": "1;1;0",
+      "A": [
+        1056,
+        0,
+        0,
+        3056
+      ],
+      "B": [
+        3793,
+        1,
+        2341,
+        2966
+      ],
+      "C": [
+        3452,
+        3055,
+        3155,
+        1294
+      ]
+    },
+    {
+      "signature": "4-7-293",
+      "q": 11719,
+      "degree": 11720,
+      "genus": 3538,
+      "sheet_bits": 14,
+      "v5_regular_degree": "141363331462752",
+      "v5_split_q": "65633",
+      "cycles": "2930;1676;40",
+      "split": "0;1;0",
+      "A": [
+        1163,
+        2141,
+        2094,
+        9266
+      ],
+      "B": [
+        9578,
+        0,
+        0,
+        7778
+      ],
+      "C": [
+        10817,
+        1,
+        6596,
+        6164
+      ]
+    }
+  ],
+  "warning": "Sheet labels are not arithmetic field/twist labels; no bound on time or number of fields."
+}

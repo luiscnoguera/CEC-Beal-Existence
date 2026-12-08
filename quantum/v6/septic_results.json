@@ -1,0 +1,23 @@
+{
+  "primes_tested": 30,
+  "field_prime_tests": 210,
+  "surviving_fields": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "allowed_case_counts": [
+    59,
+    60,
+    59,
+    58,
+    60,
+    60,
+    42
+  ],
+  "warning": "Only necessary conditions at finitely many good primes; no independent proof of septic classification or global emptiness."
+}

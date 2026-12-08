@@ -1,0 +1,82 @@
+{
+  "congruence_counterexamples": 2622,
+  "forced_divisors": [
+    {
+      "field": 1,
+      "forced_primes": 4,
+      "forced_divisors_X_Y_Z": [
+        1,
+        1,
+        16159
+      ],
+      "lower_bound_X5Y3Z7": "19826814201235212337954970024984999",
+      "log10_lower": 34.29725293679858
+    },
+    {
+      "field": 2,
+      "forced_primes": 3,
+      "forced_divisors_X_Y_Z": [
+        1,
+        1,
+        143
+      ],
+      "lower_bound_X5Y3Z7": "84275984078121825847",
+      "log10_lower": 19.92570383241464
+    },
+    {
+      "field": 3,
+      "forced_primes": 4,
+      "forced_divisors_X_Y_Z": [
+        1,
+        1,
+        6149
+      ],
+      "lower_bound_X5Y3Z7": "22907780941790720486874473882629",
+      "log10_lower": 31.359983021471745
+    },
+    {
+      "field": 4,
+      "forced_primes": 5,
+      "forced_divisors_X_Y_Z": [
+        1,
+        1,
+        526669
+      ],
+      "lower_bound_X5Y3Z7": "774668442200146838508606906461817014516132669",
+      "log10_lower": 44.88911586439903
+    },
+    {
+      "field": 5,
+      "forced_primes": 3,
+      "forced_divisors_X_Y_Z": [
+        1,
+        1,
+        143
+      ],
+      "lower_bound_X5Y3Z7": "84275984078121825847",
+      "log10_lower": 19.92570383241464
+    },
+    {
+      "field": 6,
+      "forced_primes": 3,
+      "forced_divisors_X_Y_Z": [
+        1,
+        1,
+        143
+      ],
+      "lower_bound_X5Y3Z7": "84275984078121825847",
+      "log10_lower": 19.92570383241464
+    },
+    {
+      "field": 7,
+      "forced_primes": 0,
+      "forced_divisors_X_Y_Z": [
+        1,
+        1,
+        1
+      ],
+      "lower_bound_X5Y3Z7": "1",
+      "log10_lower": 0.0
+    }
+  ]
+}
