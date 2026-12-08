@@ -49,3 +49,7 @@ The control is outside Beal's exponents and tests a true primitive equality; the
 - Beals et al., exact query lower bound, https://arxiv.org/abs/quant-ph/9802049
 
 AI-assisted research draft, associated with luiscnoguera. Independent mathematical review invited. No priority, novelty, formal proof-assistant verification or peer-review claim.
+
+## V7.1 — Redundant readout
+
+See [READOUT.md](READOUT.md) for the proved majority decoder, optional 100-bit spatial readout (144 logical qubits at maximum V7 width), recommended 100 fresh shots (45 logical qubits), exact binomial analysis and global confidence budget. This is readout protection, not a fault-tolerant computation. Run `python test_readout.py`. The ideal theorem is unchanged.
