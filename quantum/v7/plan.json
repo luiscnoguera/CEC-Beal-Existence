@@ -1,0 +1,18 @@
+{
+  "power_bound_bits": 18000,
+  "exponents": [
+    3,
+    18000
+  ],
+  "ordered_signatures": 5830056215992,
+  "moduli": 3184,
+  "largest_prime": 29303,
+  "product_bits": 42015,
+  "index_bits": 2,
+  "residue_bits": 15,
+  "counter_bits": 12,
+  "flags": 3,
+  "work_bits": 13,
+  "qubits": 45,
+  "status": "uniform ideal circuit family; no complete global run"
+}
