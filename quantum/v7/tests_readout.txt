@@ -1,0 +1,5 @@
+512 exhaustive 8-bit flip patterns verified; 97/3, tie, threshold, incomplete controller and QASM copy tests passed.
+100 independent shots at p=0.03: wrong majority = 4.9326751442375485e-50
+100 independent shots at p=0.03: wrong majority or tie = 1.6287675753784278e-48
+12001 independent shots per block suffice for the conservative global union bound < 1e-9 under the assumed model.
+No hardware noise model has been calibrated; no hardware run performed.
