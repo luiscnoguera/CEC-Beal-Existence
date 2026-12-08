@@ -1,0 +1,4 @@
+Promise cases tested: 5 (zero or one marked record out of four).
+Existence flag is deterministic for all five ideal cases.
+Outside the promise, two marked records: P(0)=1/2, P(1)=1/2.
+No witness was returned; no Beal instance or hardware was tested.

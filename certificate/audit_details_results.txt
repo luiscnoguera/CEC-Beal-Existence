@@ -1,0 +1,6 @@
+Prime enumeration (independent sieve): 459
+Positive odd and even nonpure margins: 918
+Maximum e before filtering: 44724
+Pure exponent union: 76
+Independent e=263 progression survivors: 1
+All arithmetic checks passed. Conditional conclusion: p <= 257.

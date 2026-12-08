@@ -1,0 +1,5 @@
+# Demonstration only: exact 1/0 decision with interference under a promise
+
+The rational simulation tests all five Boolean predicates on four records having zero or one marked record. For the one-mark case, a phase oracle and one diffusion step amplify the marked subspace to probability one; evaluating the predicate into a flag yields 1. The zero-mark case yields 0. The index register need not be measured.
+
+The two OpenQASM 2 files are illustrative circuits for specific toy oracles (identity and a single |11> mark). They use three qubits and one measured bit. Their expected ideal outputs are 0 and 1 respectively. The exact simulation checks the corresponding abstract state transformations, not the transpilation or execution of these QASM files. The QASM files have not been executed on hardware or compiled in an IBM environment. The toy predicates are deliberately explicit; they do not encode any unresolved Beal instance. There is no established 0-versus-one-quarter promise for the remaining arithmetic candidates.
