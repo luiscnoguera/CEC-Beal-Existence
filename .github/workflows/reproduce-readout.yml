@@ -1,0 +1,50 @@
+name: Reproduce V7.1 majority readout and paper
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/reproduce-readout.yml'
+      - 'quantum/v7/readout.py'
+      - 'quantum/v7/test_readout.py'
+      - 'paper/CEC_V7.tex'
+permissions:
+  contents: write
+concurrency:
+  group: cec-v7-paper
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify majority and error bounds
+        run: |
+          set -o pipefail
+          python quantum/v7/test_readout.py | tee quantum/v7/tests_readout.txt
+      - name: Compile updated paper
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra lmodern
+          cd paper
+          pdflatex -interaction=nonstopmode -halt-on-error CEC_V7.tex
+          pdflatex -interaction=nonstopmode -halt-on-error CEC_V7.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CEC-V7.1-paper-and-tests
+          path: |
+            paper/CEC_V7.pdf
+            quantum/v7/tests_readout.txt
+      - name: Publish updated paper
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper/CEC_V7.pdf quantum/v7/tests_readout.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish V7.1 majority readout paper and test results"
+            git push origin HEAD:main
+          fi
