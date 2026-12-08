@@ -1,0 +1,3 @@
+positive.qasm: 14 qubits, 1931 expanded gates, H count=8, P(1)=1 EXACT, norm=1
+negative.qasm: 16 qubits, 2792 expanded gates, H count=8, P(1)=0 EXACT, norm=1
+Uniform 45-qubit layout verified. No full-domain or IBM hardware run.
