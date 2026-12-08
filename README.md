@@ -18,6 +18,12 @@ The archived classical calculation excludes the 459 prime exponents from 263 thr
 
 All Beal coverage figures are conditional on the earlier mathematical inputs. The new demonstrations do not establish a hardware result, a quantum speedup or global nonexistence.
 
+## V6 and V7: current submission
+
+- [V6: projective covers and arithmetic lifting](quantum/v6/README.md). 437 inherited conditional signatures; geometric index at most 16 bits, not an arithmetic oracle. Reproduce via `python quantum/v6/reproduce.py` with SymPy installed.
+- **[V7: conditional global exact decision theorem](quantum/v7/README.md)**. A uniform family of circuits using at most 45 logical qubits per block covers all ordered Beal signatures under the height bound of Zhou I, Theorem 4.4. No reliance on the extra H3 extension, the 437-signature reduction, or announced effective Mordell is needed for this fallback.
+- [Generator](quantum/v7/global_decision.py), [resource plan](quantum/v7/plan.json), [exact control tests](quantum/v7/tests.txt). The algorithm has a classical block controller, an exact clean CRT oracle, a one-iteration Grover decision and a one-bit measured output. The full-prime-prefix 45-qubit oracles were verified on two blocks; the complete domain has not been executed. This is a conditional correctness and termination theorem, not a proof of Beal or a practical quantum speedup.
+
 ## Manuscript and reproducibility
 
 - `paper/`: English research manuscript, with the conditional arithmetic result, quantum 1/0 architecture, CRT lemma, limitations and references. The LaTeX source can be compiled into a PDF.
