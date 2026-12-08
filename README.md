@@ -9,6 +9,15 @@ This research project investigates whether arithmetic structure can reduce gener
 
 The archived classical calculation excludes the 459 prime exponents from 263 through 3677 for the signature (3,5,p), conditional on the exact height, cubic and semistable inequalities documented in the manuscript and `certificate/MATHEMATICS.md`. It returns a conditional upper bound of 257, and the arithmetic was reproduced. In particular, the application of Zhou's semistable estimate (2.1) to an exponent-three signature needs review: its derivation from IUT has not been independently established. The work is not a proof of all of Beal's conjecture, not a proof of a quantum speedup, and not a peer-reviewed result. The existing code uses no quantum hardware. Alpöge's announced results are a research motivation, not used as premises in this particular computation.
 
+## Research updates: V2–V5
+
+- [V2: CRT mixed-radix compaction](quantum/v2/) — exact finite decoding and a small reversible arithmetic oracle.
+- [V3: narrow circuit family](quantum/v3/) — at most 39 logical qubits per four-candidate block under the inherited bounds, not a feasible global search.
+- [V4: temporal compaction](quantum/v4/) — arithmetic joins, dyadic projections and an exact seven-qubit structured quotient. See [reproduction instructions](quantum/v4/REPRODUCE.md) for regeneration of complete input tables and circuits.
+- [V5: triangle-group descent research](quantum/v5/) — finite nonabelian representations, not yet a low-rank existential quotient for Beal.
+
+All Beal coverage figures are conditional on the earlier mathematical inputs. The new demonstrations do not establish a hardware result, a quantum speedup or global nonexistence.
+
 ## Manuscript and reproducibility
 
 - `paper/`: English research manuscript, with the conditional arithmetic result, quantum 1/0 architecture, CRT lemma, limitations and references. The LaTeX source can be compiled into a PDF.
