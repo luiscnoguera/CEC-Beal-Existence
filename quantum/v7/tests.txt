@@ -1,3 +1,5 @@
 positive.qasm: 14 qubits, 1931 expanded gates, H count=8, P(1)=1 EXACT, norm=1
 negative.qasm: 16 qubits, 2792 expanded gates, H count=8, P(1)=0 EXACT, norm=1
-Uniform 45-qubit layout verified. No full-domain or IBM hardware run.
+45q oracle (2, 2, 2) (3, 4, 2): 2903843 gates, all 8 basis/target inputs verified; ideal P(1)=1
+45q oracle (3, 5, 7) (2, 3, 2): 3077659 gates, all 8 basis/target inputs verified; ideal P(1)=0
+Uniform 45-qubit layout and full-prime-prefix controls verified. No full-domain or IBM hardware run.
